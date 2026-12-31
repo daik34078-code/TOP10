@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>強い順10銘柄</title>
+<style>
+:root{
+  --bg:#f3f4f1; --card:#fff; --ink:#1b1f1d; --sub:#66706b; --line:#dcdfd9;
+  --up:#0b7a5c; --down:#c23b3b; --new:#b4430c; --touch:#1b1f1d; --touch-ink:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1211; --card:#171b1a; --ink:#e9ecea; --sub:#98a29d; --line:#2a302e;
+  --up:#45c49c; --down:#f07a7a; --new:#f29a5e; --touch:#e9ecea; --touch-ink:#0f1211;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{padding:20px 16px 12px;max-width:960px;margin:auto}
+h1{font-size:22px;line-height:1.3;margin:0 0 4px}
+header p{margin:0;color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;padding:0 12px;max-width:960px;margin:auto;scrollbar-width:none}
+nav div::-webkit-scrollbar{display:none}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 10px;color:var(--sub);
+  text-decoration:none;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+main{max-width:960px;margin:auto;padding:12px 0 40px}
+article{background:var(--card);border-block:1px solid var(--line);margin-bottom:14px;scroll-margin-top:52px}
+@media (min-width:700px){article{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-inline:16px}}
+.head{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 16px 10px;align-items:baseline}
+.tk{font-size:21px;font-weight:700;line-height:1.3}
+.tk small{font-size:14px;font-weight:600;color:var(--sub);margin-right:8px}
+.tk b{font-size:13px;color:var(--new);margin-left:8px}
+.ret{font-size:21px;font-weight:700;color:var(--up);text-align:right;font-variant-numeric:tabular-nums}
+.ret.minus{color:var(--down)}
+.nm{color:var(--sub);font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px{color:var(--sub);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.chart{position:relative;height:min(66vh,560px);min-height:400px;border-top:1px solid var(--line)}
+.chart iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.chart.on iframe{pointer-events:auto}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:14px}
+.foot{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.foot button,.foot a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);
+  font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none;cursor:pointer}
+.foot button[aria-pressed=true]{background:var(--touch);color:var(--touch-ink);border-color:var(--touch)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.msg{padding:32px 16px;text-align:center;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1>強い順10銘柄</h1>
+  <p id="meta">読み込み中</p>
+</header>
+<nav aria-label="銘柄へ移動"><div id="nav"></div></nav>
+<main id="list"></main>
+
+<script>
+/* GMMA12本 = MA Ribbon（1個で4本）×3。各リボンの前半2本が短期線、後半2本が長期線。
+   埋め込みチャートは指標が5個までなので、EMAを12個並べる方法は使えない。 */
+const RIBBONS = [[3,5,30,35],[8,10,40,45],[12,15,50,60]];
+const KEEP = 5; // 同時に開いておくチャートの数（スマホのメモリ対策）
+
+function studies(){
+  return RIBBONS.map(ls => {
+    const inputs = {};
+    ls.forEach((len,k) => {
+      inputs["in_"+(k*4)] = true;
+      inputs["in_"+(k*4+1)] = "EMA";
+      inputs["in_"+(k*4+2)] = "close";
+      inputs["in_"+(k*4+3)] = len;
+    });
+    return {id:"STD;MA%Ribbon", inputs};
+  }).concat({id:"STD;RSI"});
+}
+function chartUrl(symbol){
+  const conf = {symbol, interval:"D", range:"12M", style:"1", locale:"ja", timezone:"Asia/Tokyo",
+    theme: matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light",
+    width:"100%", height:"100%", hide_volume:true, hide_legend:true, hide_top_toolbar:true,
+    studies: studies()};
+  return "https://s.tradingview.com/embed-widget/advanced-chart/?locale=ja#" + encodeURIComponent(JSON.stringify(conf));
+}
+function el(tag, props, ...kids){
+  const e = Object.assign(document.createElement(tag), props || {});
+  e.append(...kids);
+  return e;
+}
+const nf = new Intl.NumberFormat("ja-JP", {minimumFractionDigits:2, maximumFractionDigits:2});
+
+function card(s, i){
+  const chart = el("div", {className:"chart"}, el("div", {className:"wait", textContent:"チャートを読み込み中"}));
+  chart.dataset.symbol = s.symbol;
+  const touch = el("button", {type:"button", textContent:"チャートを動かす"});
+  touch.setAttribute("aria-pressed","false");
+  touch.onclick = () => {
+    const on = chart.classList.toggle("on");
+    touch.setAttribute("aria-pressed", on);
+    touch.textContent = on ? "スクロールに戻す" : "チャートを動かす";
+  };
+  const tk = el("div", {className:"tk"}, el("small", {textContent:i+1}), s.ticker);
+  if (s.new) tk.append(el("b", {textContent:"新着"}));
+  const a = el("article", {id:"s"+(i+1)},
+    el("div", {className:"head"}, tk,
+      el("div", {className:"ret"+(s.ret1y<0?" minus":""), textContent:(s.ret1y>0?"+":"")+s.ret1y.toFixed(1)+"%"}),
+      el("div", {className:"nm", textContent:s.name}),
+      el("div", {className:"px", textContent:"$"+nf.format(s.price)})),
+    chart,
+    el("div", {className:"foot"}, touch,
+      el("a", {href:"https://jp.tradingview.com/chart/?symbol="+encodeURIComponent(s.symbol),
+        target:"_blank", rel:"noopener", textContent:"TradingViewで開く"})));
+  return a;
+}
+
+function openChart(box){
+  if (box.querySelector("iframe")) return;
+  box.append(el("iframe", {src:chartUrl(box.dataset.symbol), title:box.dataset.symbol+" 日足チャート"}));
+  const open = [...document.querySelectorAll(".chart")].filter(b => b.querySelector("iframe"));
+  if (open.length > KEEP){
+    const mid = innerHeight/2;
+    const dist = b => { const r = b.getBoundingClientRect(); return Math.abs((r.top+r.bottom)/2-mid); };
+    open.sort((a,b) => dist(b)-dist(a));
+    open.slice(0, open.length-KEEP).forEach(b => b.querySelector("iframe").remove());
+  }
+}
+
+function render(d){
+  const [y,m,day] = d.session.split("-").map(Number);
+  document.getElementById("meta").textContent =
+    `${m}月${day}日の終値で選定。Russell 1000のうち、GMMA長期線がパーフェクトオーダーの${d.matched}銘柄から、1年リターン上位を表示`;
+  const list = document.getElementById("list"), nav = document.getElementById("nav");
+  if (!d.stocks.length){ list.append(el("p",{className:"msg",textContent:"条件に合う銘柄がありませんでした"})); return; }
+  d.stocks.forEach((s,i) => {
+    list.append(card(s,i));
+    nav.append(el("a", {href:"#s"+(i+1), textContent:s.ticker}));
+  });
+  const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && openChart(e.target)),
+    {rootMargin:"600px 0px"});
+  document.querySelectorAll(".chart").forEach(c => near.observe(c));
+  const links = [...nav.children];
+  const cur = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => {
+      const on = l.hash === "#"+e.target.id;
+      on ? l.setAttribute("aria-current","true") : l.removeAttribute("aria-current");
+      if (on) nav.scrollTo({left:l.offsetLeft - nav.clientWidth/2 + l.clientWidth/2});
+    });
+  }), {rootMargin:"-45% 0px -45% 0px"});
+  document.querySelectorAll("article").forEach(a => cur.observe(a));
+}
+
+(window.STOCKS ? Promise.resolve(window.STOCKS)
+  : fetch("data/stocks.json?t="+Date.now()).then(r => { if(!r.ok) throw r.status; return r.json(); }))
+  .then(render)
+  .catch(() => { document.getElementById("meta").textContent =
+    "銘柄データを読み込めませんでした。少し待ってから開き直してください"; });
+</script>
+</body>
+</html>

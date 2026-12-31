@@ -1,0 +1,109 @@
+{
+ "session": "2026-12-30",
+ "updated": "2026-12-31 20:07",
+ "evaluated": 988,
+ "matched": 370,
+ "before": [],
+ "stocks": [
+  {
+   "ticker": "MRNA",
+   "symbol": "NASDAQ:MRNA",
+   "name": "Moderna",
+   "sector": "Health Care",
+   "price": 259.88,
+   "ret1y": 754.6,
+   "rank_all": 1,
+   "new": false
+  },
+  {
+   "ticker": "OKTA",
+   "symbol": "NASDAQ:OKTA",
+   "name": "Okta, Inc.",
+   "sector": "Information Technology",
+   "price": 254.05,
+   "ret1y": 190.6,
+   "rank_all": 2,
+   "new": false
+  },
+  {
+   "ticker": "PANW",
+   "symbol": "NASDAQ:PANW",
+   "name": "Palo Alto Networks",
+   "sector": "Information Technology",
+   "price": 522.92,
+   "ret1y": 179.9,
+   "rank_all": 5,
+   "new": false
+  },
+  {
+   "ticker": "FTNT",
+   "symbol": "NASDAQ:FTNT",
+   "name": "Fortinet",
+   "sector": "Information Technology",
+   "price": 214.82,
+   "ret1y": 167.5,
+   "rank_all": 6,
+   "new": false
+  },
+  {
+   "ticker": "S",
+   "symbol": "NYSE:S",
+   "name": "SentinelOne",
+   "sector": "Information Technology",
+   "price": 39.41,
+   "ret1y": 158.1,
+   "rank_all": 7,
+   "new": false
+  },
+  {
+   "ticker": "LSCC",
+   "symbol": "NASDAQ:LSCC",
+   "name": "Lattice Semiconductor",
+   "sector": "Information Technology",
+   "price": 179.83,
+   "ret1y": 141.1,
+   "rank_all": 9,
+   "new": false
+  },
+  {
+   "ticker": "CRWD",
+   "symbol": "NASDAQ:CRWD",
+   "name": "CrowdStrike",
+   "sector": "Information Technology",
+   "price": 272.1,
+   "ret1y": 128.8,
+   "rank_all": 13,
+   "new": false
+  },
+  {
+   "ticker": "SN",
+   "symbol": "NYSE:SN",
+   "name": "SharkNinja",
+   "sector": "Consumer Discretionary",
+   "price": 244.33,
+   "ret1y": 114.9,
+   "rank_all": 17,
+   "new": false
+  },
+  {
+   "ticker": "RBRK",
+   "symbol": "NYSE:RBRK",
+   "name": "Rubrik",
+   "sector": "Information Technology",
+   "price": 164.62,
+   "ret1y": 111.4,
+   "rank_all": 18,
+   "new": false
+  },
+  {
+   "ticker": "NET",
+   "symbol": "NYSE:NET",
+   "name": "Cloudflare",
+   "sector": "Information Technology",
+   "price": 417.01,
+   "ret1y": 108.9,
+   "rank_all": 19,
+   "new": false
+  }
+ ]
+}
