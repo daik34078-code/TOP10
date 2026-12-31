@@ -78,8 +78,9 @@ function studies(){
     return {id:"STD;MA%Ribbon", inputs};
   }).concat({id:"STD;RSI"});
 }
+// range は「日数D」で指定する（126営業日=約6カ月）。"6M" と書くと2時間足に切り替わってしまう。
 function chartUrl(symbol){
-  const conf = {symbol, interval:"D", range:"6M", style:"1", locale:"ja", timezone:"Asia/Tokyo",
+  const conf = {symbol, interval:"D", range:"126D", style:"1", locale:"ja", timezone:"Asia/Tokyo",
     theme: matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light",
     width:"100%", height:"100%", hide_volume:true, hide_legend:true, hide_top_toolbar:true,
     studies: studies()};
