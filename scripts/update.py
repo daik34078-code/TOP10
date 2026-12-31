@@ -87,9 +87,11 @@ def load_closes(symbols):
                         got[s] = c
             time.sleep(1)
         todo = [s for s in symbols if s not in got]
-        if not todo or len(got) >= 0.98 * len(symbols):
+        if not todo or attempt == 2:
             break
-        time.sleep(20 * (attempt + 1))
+        time.sleep(15)
+    if todo:
+        print("株価が取れなかった銘柄:", " ".join(todo))
     return got
 
 
