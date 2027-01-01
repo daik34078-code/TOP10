@@ -1,6 +1,6 @@
 {
  "session": "2026-12-31",
- "updated": "2027-01-01 12:13",
+ "updated": "2027-01-01 17:16",
  "evaluated": 999,
  "matched": 366,
  "before": [
@@ -115,6 +115,173 @@
    "ret1y": 108.2,
    "rank_all": 20,
    "new": false
+  }
+ ],
+ "month": [
+  {
+   "ticker": "MOD",
+   "symbol": "NYSE:MOD",
+   "name": "Modine Manufacturing",
+   "sector": "Industrials",
+   "price": 253.42,
+   "ret1m": 77.0,
+   "ret1y": 89.8,
+   "streak": 19,
+   "in_year": false
+  },
+  {
+   "ticker": "LSCC",
+   "symbol": "NASDAQ:LSCC",
+   "name": "Lattice Semiconductor",
+   "sector": "Information Technology",
+   "price": 175.84,
+   "ret1m": 53.7,
+   "ret1y": 139.0,
+   "streak": 16,
+   "in_year": true
+  },
+  {
+   "ticker": "S",
+   "symbol": "NYSE:S",
+   "name": "SentinelOne",
+   "sector": "Information Technology",
+   "price": 39.29,
+   "ret1m": 51.8,
+   "ret1y": 161.9,
+   "streak": 19,
+   "in_year": true
+  },
+  {
+   "ticker": "FTNT",
+   "symbol": "NASDAQ:FTNT",
+   "name": "Fortinet",
+   "sector": "Information Technology",
+   "price": 213.67,
+   "ret1m": 48.0,
+   "ret1y": 169.1,
+   "streak": 19,
+   "in_year": true
+  },
+  {
+   "ticker": "RBRK",
+   "symbol": "NYSE:RBRK",
+   "name": "Rubrik",
+   "sector": "Information Technology",
+   "price": 167.97,
+   "ret1m": 43.9,
+   "ret1y": 119.6,
+   "streak": 3,
+   "in_year": true
+  },
+  {
+   "ticker": "FFIV",
+   "symbol": "NASDAQ:FFIV",
+   "name": "F5, Inc.",
+   "sector": "Information Technology",
+   "price": 466.28,
+   "ret1m": 41.9,
+   "ret1y": 82.7,
+   "streak": 18,
+   "in_year": false
+  },
+  {
+   "ticker": "RBLX",
+   "symbol": "NYSE:RBLX",
+   "name": "Roblox Corporation",
+   "sector": "Communication Services",
+   "price": 78.7,
+   "ret1m": 38.8,
+   "ret1y": -2.9,
+   "streak": 18,
+   "in_year": false
+  },
+  {
+   "ticker": "CSCO",
+   "symbol": "NASDAQ:CSCO",
+   "name": "Cisco",
+   "sector": "Information Technology",
+   "price": 134.31,
+   "ret1m": 36.9,
+   "ret1y": 74.4,
+   "streak": 7,
+   "in_year": false
+  },
+  {
+   "ticker": "AKAM",
+   "symbol": "NASDAQ:AKAM",
+   "name": "Akamai Technologies",
+   "sector": "Information Technology",
+   "price": 122.62,
+   "ret1m": 30.3,
+   "ret1y": 40.5,
+   "streak": 3,
+   "in_year": false
+  },
+  {
+   "ticker": "ALM",
+   "symbol": "NASDAQ:ALM",
+   "name": "Almonty Industries",
+   "sector": "Materials",
+   "price": 9.65,
+   "ret1m": 29.7,
+   "ret1y": 9.5,
+   "streak": 1,
+   "in_year": false
+  },
+  {
+   "ticker": "P",
+   "symbol": "NYSE:P",
+   "name": "Everpure",
+   "sector": "Information Technology",
+   "price": 136.02,
+   "ret1m": 28.1,
+   "ret1y": 103.0,
+   "streak": 8,
+   "in_year": false
+  },
+  {
+   "ticker": "CHWY",
+   "symbol": "NYSE:CHWY",
+   "name": "Chewy",
+   "sector": "Consumer Discretionary",
+   "price": 25.51,
+   "ret1m": 27.9,
+   "ret1y": -22.8,
+   "streak": 2,
+   "in_year": false
+  },
+  {
+   "ticker": "PANW",
+   "symbol": "NASDAQ:PANW",
+   "name": "Palo Alto Networks",
+   "sector": "Information Technology",
+   "price": 514.17,
+   "ret1m": 27.3,
+   "ret1y": 179.1,
+   "streak": 7,
+   "in_year": true
+  },
+  {
+   "ticker": "BLSH",
+   "symbol": "NYSE:BLSH",
+   "name": "Bullish",
+   "sector": "Financials",
+   "price": 23.86,
+   "ret1m": 27.3,
+   "ret1y": -37.0,
+   "streak": 1,
+   "in_year": false
+  },
+  {
+   "ticker": "AVAV",
+   "symbol": "NASDAQ:AVAV",
+   "name": "AeroVironment",
+   "sector": "Industrials",
+   "price": 127.37,
+   "ret1m": 27.0,
+   "ret1y": -47.3,
+   "streak": 9,
+   "in_year": false
   }
  ]
 }
