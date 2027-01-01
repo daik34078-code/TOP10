@@ -1,5 +1,7 @@
-"""Russell 1000 から「1年リターン上位 × GMMA長期線パーフェクトオーダー」の10銘柄を選び、
-data/stocks.json に書き出す。GitHub Actions から毎朝実行される。
+"""Russell 1000 から次の2つのリストを作り、data/stocks.json に書き出す。
+  1年  : 1年リターン上位 × GMMA長期線パーフェクトオーダー
+  1ヶ月: 1ヶ月リターン上位（パーフェクトオーダーは問わない）
+GitHub Actions から毎朝実行される。
 
 条件を変えたいときは、下の「設定」だけ触ればよい。
 """
@@ -20,6 +22,8 @@ import yfinance as yf
 # ---- 設定 ----------------------------------------------------------------
 TOP_N = 10                              # 表示する銘柄数
 GMMA_LONG = [30, 35, 40, 45, 50, 60]    # GMMA長期線（日足EMA）
+MONTH_TOP_N = 15                        # 1ヶ月リストの銘柄数（連続日数もこの順位以内で数える）
+MONTH_MIN_PRICE = 5                     # 1ヶ月リストに入れる最低株価（ドル）
 MIN_UNIVERSE = 900                      # 銘柄リストがこれ未満なら前回のリストを使う
 MIN_PRICED = 850                        # 株価がこれ未満しか取れなければ更新を中止する
 # --------------------------------------------------------------------------
@@ -132,6 +136,32 @@ def select(universe, closes):
     return last_day, rows, hits
 
 
+def select_month(rows, closes, last_day, lookback=120):
+    """1ヶ月リターンの上位と、上位に続けて入っている営業日数を返す。
+
+    順位は毎日、その日に株価が MONTH_MIN_PRICE 以上で、上場から1年以上たった銘柄の中でつける。
+    """
+    sym = {r["ticker"].replace(".", "-"): r for r in rows}
+    px = pd.DataFrame({s: closes[s] for s in sym}).sort_index().loc[:last_day].ffill(limit=3)
+    streak, ranking, going = {}, [], None
+    for day in px.index[::-1][:lookback]:
+        now = px.loc[day]
+        month = px.loc[:day - pd.DateOffset(months=1)]
+        year = px.loc[:day - pd.DateOffset(years=1)]
+        if month.empty or year.empty:
+            break
+        ret = (now / month.iloc[-1] - 1)[(now >= MONTH_MIN_PRICE) & year.iloc[-1].notna()].dropna()
+        top = ret.sort_values(ascending=False).head(MONTH_TOP_N)
+        if going is None:
+            ranking, going = list(top.items()), set(top.index)
+        going &= set(top.index)
+        if not going:
+            break
+        for s in going:
+            streak[s] = streak.get(s, 0) + 1
+    return [{**sym[s], "ret1m": float(r), "streak": streak[s]} for s, r in ranking]
+
+
 def tv_symbol(ticker):
     try:
         t = yf.Ticker(ticker.replace(".", "-"))
@@ -166,16 +196,27 @@ def main():
                "rank_all": r["rank_all"],
                "new": bool(before) and r["ticker"] not in before}
               for r in hits[:TOP_N]]
+    symbols = {s["ticker"]: s["symbol"] for s in stocks}
+    month = [{"ticker": r["ticker"],
+              "symbol": symbols.get(r["ticker"]) or tv_symbol(r["ticker"]),
+              "name": r["name"], "sector": r["sector"],
+              "price": round(r["price"], 2), "ret1m": round(r["ret1m"] * 100, 1),
+              "ret1y": round(r["ret1y"] * 100, 1), "streak": r["streak"],
+              "in_year": r["ticker"] in symbols}
+             for r in select_month(rows, closes, last_day)]
     OUT.write_text(json.dumps({
         "session": session,
         "updated": now.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"),
         "evaluated": len(rows), "matched": len(hits),
-        "before": before, "stocks": stocks,
+        "before": before, "stocks": stocks, "month": month,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"{session} 終値 / 判定 {len(rows)} 銘柄 / パーフェクトオーダー {len(hits)} 銘柄")
     for s in stocks:
         print(f'{s["symbol"]:<14}{s["ret1y"]:>8.1f}%  全体{s["rank_all"]}位  {s["name"]}')
+    print("1ヶ月リスト")
+    for s in month:
+        print(f'{s["symbol"]:<14}{s["ret1m"]:>8.1f}%  {s["streak"]}日連続  {s["name"]}')
 
 
 if __name__ == "__main__":
